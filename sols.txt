@@ -1,0 +1,325 @@
+Ah, Here we go again.
+
+Level0
+
+standard ssh connection, sol basically written in helpful reading material.
+password: bandit0
+
+
+Level 0 to 1:
+password obtained from using cat on readme:
+The password you are looking for is: ZjLjTmM6FvvyRnrb2rfNWOZOTa6ip5If
+
+Level 1 to 2:
+simple cat on the file
+password obtained from cat: 263JGJPfgU6LtdEvgfWU1XP5yac29mFx
+
+Level 2 to 3:
+
+password obtained from cat: MNk8KNH3Usiio41PRUEoDFPqfxLPlSmx
+
+Level 3 to 4:
+
+cat ./...Hiding-From-You 
+2WmrDFRmJIq3IPxneAaMGhap0pFhF3NJ
+
+Level 4 to 5:
+
+i have used the file command to check file type. since i have used this 'file' command before, ik what it outputs. sometimes random bits are detected as public keys, and data is easily
+eliminated. so file07 is the answer.
+
+file ./inhere/*
+./inhere/-file00: data
+./inhere/-file01: OpenPGP Public Key
+./inhere/-file02: OpenPGP Public Key
+./inhere/-file03: data
+./inhere/-file04: data
+./inhere/-file05: data
+./inhere/-file06: data
+./inhere/-file07: ASCII text
+./inhere/-file08: data
+./inhere/-file09: data
+
+using cat on that we get the password.
+4oQYVPkxZOOEOO5pTW81FB8j8lxXGUQw
+
+Level 5 to 6:
+
+given some specifications, we can use the man page for find to check for file.
+human-readable
+1033 bytes in size
+not executable
+
+bandit5@bandit:~/inhere$ find -readable -size 1033c
+./maybehere07/.file2
+bandit5@bandit:~/inhere$ cat ./maybehere07/.file2
+HWasnPhtq9AVKe0dmk45nxy20cvUa6EG
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+
+in for quite a luck, executable check wasnt needed.
+
+Level 6 to 7:
+
+find * -group bandit6 -user bandit7 -size 33c
+despite, using the similar command on the root directory, we get several files.
+a particular file which we had persmissions to, caught my eye.
+
+cat /var/lib/dpkg/info/bandit7.password 
+morbNTDkSW6jIlUc0ymOdMaLnOlFVAaj
+
+Level 7 to 8:
+
+grep for finding patterns.
+cat data.txt | grep millionth
+millionth	dfwvzFQi4mU0wfNbFOe9RoWskMLg7eEc
+
+ez
+
+Level 8 to 9:
+
+hmm, too many lines in the fi;e. the question states something like repeated lines. and a few hints are the sort and uniq thing. upon reviewing man page of both, i came up with:
+sort data.txt | uniq -u
+4CKMh1JI91bUIZZPXDqGanal4xvAg0JM
+
+Level 9 to 10:
+
+cat prints out weird stuff! and it file recognises it as data only. meaning we can look for strings in the file. the aptly named strings command comes to the rescue!
+strings data.txt | grep ==
+========== the
+========== password
+f\Z'========== is
+========== FGUW5ilLVJrxX9kMYMmlN4MgbpfMiqey
+
+Level 10 to 11:
+
+weird string with == at the end.... seems like base64.
+after going through manpage,
+base64 -d data.txt 
+The password is dtR173fZKb0RRsDFSGsg2RWnpNVj3qRr
+
+Level 11 to 12:
+
+Rot13, eh?! just a caesar cipher. applying the same operation again on the same set, gives us the answer. wikipedia gave the set of letters btw.
+cat data.txt | tr "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz" "NOPQRSTUVWXYZABCDEFGHIJKLMnopqrstuvwxyzabcdefghijklm"
+The password is 7x16WNeHIi5YkIhWsfFIqoognUTyj9Q4
+
+Level 12 to 13:
+
+interestingly, we only have hexdump. since file can be hexdumped per se. xxd can do the reverse, build the file from hexdump. so:
+cat data.txt | xxd -r > file
+
+Compress. Rename. Repeat.
+
+most examples and stuff from manpages, repeatedly used them.
+
+bandit12@bandit:/tmp/tmp.r74L8Enxz7$ cat data
+The password is FO5dwFsc0cbaIiH0h8J2eUks2vdTDwAn
+
+Level 13 to 14:
+we need to get that file for our local machine. and thats were we need scp:
+
+scp -P 2220 bandit13@bandit.labs.overthewire.org:/home/bandit13/sshkey.private [destination]
+
+then its a matter of flags to provide the ssh command the keys to get in to the next level.
+
+the password obtained is:
+cat /etc/bandit_pass/bandit14
+MU4VWeTyJk8ROof1qqmcBPaLh7lDCPvS
+
+
+Level 14 to 15:
+
+just nc to localhost, standard man page instructions
+nc localhost 30000
+MU4VWeTyJk8ROof1qqmcBPaLh7lDCPvS
+Correct!
+8xCjnmgoKbGLhHFAZlGE5Tmu4M2tKJQo
+
+Level 15 to 16:
+
+just like nc, this time we connect with ssl/tls encryption.
+openssl s_client : 30001
+
+read R BLOCK
+8xCjnmgoKbGLhHFAZlGE5Tmu4M2tKJQo
+Correct!
+kSkvUpMQ7lBYyCM4GBPvCvT1BfWRy0Dx
+
+Level 16 to 17:
+
+port scanning- woohoo. nmap man pages were useful, but something had me frustrated. the fact that even after identifying the port using:
+nmap -sV -p 31000-32000 localhost, there was a another flag needed since the password apparently started with 'k'. the '-quiet' flag.
+we obtain the private key for next level.
+
+Level 17 to 18:
+we use diff [FILE1] [FILE2].
+the password is x2gLTTjFwMOhQ8oWNbMN362QKxfRqGlO
+but strangely, the next level throws us out as soon as we put the password....
+
+Level 18 to 19:
+
+too bad, we can just use another shell to get in.
+ssh -p 2220 bandit18@bandit.labs.overthewire.org /bin/sh
+ls
+readme
+cat readme
+cGWpMaKXVwDUNgPAVJbWYuGHVn9zl3j8
+exit
+
+Level 19 to 20:
+
+./bandit20-do reveals what we can do with it. so:
+
+./bandit20-do cat /etc/bandit_pass/bandit20
+0qXahG8ZjOVMN9Ghs7iOWsCfZyXOUbYO
+
+Level 20 to 21:
+
+ok so for this one we need basically two commands, one where we sort of send the password over a port using nc, and then use the setuid binary to connect to that for checking.
+so i basically echo it to a random port, suspend it and resume it in the background. then use the binary.
+
+echo "0qXahG8ZjOVMN9Ghs7iOWsCfZyXOUbYO" | nc -l 12345 
+^Z
+[1]+  Stopped                 echo "0qXahG8ZjOVMN9Ghs7iOWsCfZyXOUbYO" | nc -l 12345
+
+./suconnect 12345
+Read: 0qXahG8ZjOVMN9Ghs7iOWsCfZyXOUbYO
+Password matches, sending next password
+EeoULMCra2q0dSkYj561DX7s1CpBuOBt
+[1]+  Done                    echo "0qXahG8ZjOVMN9Ghs7iOWsCfZyXOUbYO" | nc -l 12345
+
+Level 21 to 22:
+
+Tracing the cronjob we find that it cats the password into a tmp folder, so i just follow where it is dumped, and we obtain:
+
+tRae0UfB9v0UzbCdn9cY0gQnds9GF58Q
+
+Level 22 to 23:
+
+Again we trace the cronjob, the tmp folder name is obtained using a script that calculates the md5sum and applies some cut operation. 
+we again cat that file and,
+0Zf11ioIjMVN551jX3CmStKLYqjk54Ga
+
+Level 23 to 24:
+
+Tracing the cronjob, we have to execute a script to get out passowrd. so we build a temp folder in /tmp. the cronjob executes all scripts kept in a
+certain folder in /var/spool/bandit24/foo. 
+
+so the script is:
+
+#!/bin/bash
+cat /etc/bandit_pass/bandit24 > /tmp/[tempfolder here]/ password
+
+and we obtain:
+
+gb8KRRCsshuZXI0tUuR6ypOFjiZbf3G8
+
+Level 24 to Level 25:
+
+for loops in bash, weeeeeeeeeeeeeeeeeeeeeeeee
+so we know theres a listening port in 30002. more than the actual solution, the problem was figuring out the format in which the number was added to the pass word lol.
+so heres the script!
+
+#!/bin/bash
+pass="gb8KRRCsshuZXI0tUuR6ypOFjiZbf3G8"
+for i in {0000..9999}; do
+	echo $pass $i;
+done | nc localhost 30002
+
+Correct!
+The password of user bandit25 is iCi86ttT4KSNe1armKiwbQNmB3YJP3q4
+
+Level 25 to 26:
+
+i remember this had me banging my head in december. the fact that we had to actually change the window size to do something like this is insane.
+firstly we get the sshkey using scp. now, i basically remeber the solution to it, after we use the escape sequence, we can sort of 'spawn' a shell using
+:shell in vim
+so, we obtain the password:
+
+bandit26@bandit:~$ cat /etc/bandit_pass/bandit26
+s0773xxkk0MXfdqOfPRVr9L3jJBUOgCZ
+
+Level 26 to 27:
+
+now we again have a setuid file, so we use that basically to obtain the next one.
+bandit26@bandit:~$ ./bandit27-do cat /etc/bandit_pass/bandit27
+upsNCc7vzaRDx6oZC6GiR6ERwe1MowGB
+
+Level 27 to 28:
+
+time for git-exercises experience to shine. 
+the next password is simply in a readme.
+The password to the next level is: Yz9IpL0sBcCeuG7m9uQFt8ZNpS4HZRcN
+
+Level 28 to 29:
+
+we have a lead on git logs, using that we can check the older commit AND:
+
+cat README.md 
+# Bandit Notes
+Some notes for level29 of bandit.
+
+## credentials
+
+- username: bandit29
+- password: 4pT1t5DENaYuqnqvadYs1oE4QLCdjmJ7
+
+Level 29 to 30:
+
+the password is hiding in a git branch. so we switch to it, AND:
+ cat README.md 
+# Bandit Notes
+Some notes for bandit30 of bandit.
+
+## credentials
+
+- username: bandit30
+- password: qp30ex3VLz5MDG1n91YowTv4Q8l7CDZL
+
+Level 30 to 31:
+
+this time its hiding in a tag. so we:
+git show <tag-name>
+fb5S2xb7bRyFmAvQYQGEqsbhVyJqhnDy
+
+Level 31 to 32:
+
+standard git push and they have cleverly modified the .gitignore as well, so thats a change. AND:
+
+remote: ### Attempting to validate files... ####
+remote: 
+remote: .oOo.oOo.oOo.oOo.oOo.oOo.oOo.oOo.oOo.oOo.
+remote: 
+remote: Well done! Here is the password for the next level:
+remote: 3O9RfhqyAlVBEZpVb6LYStshZoqoSx5K 
+remote: 
+remote: .oOo.oOo.oOo.oOo.oOo.oOo.oOo.oOo.oOo.oOo.
+remote: 
+
+Level 32 to 33:
+
+i had to look up the soln for this one. from what i've understood, the so-called UPPERCASE SHELL, is firstly converting the input into uppercase,
+and then executing this command through the sh shell. so what 'echo $0' is print out the current shell and using just '$0', spawns a new shell. now we can look through, 
+and see that actually a binary was being executed with elevated privileges(as bandit33). so we can simply cat the standard password location.
+
+WELCOME TO THE UPPERCASE SHELL
+>> $0
+$ whoami
+bandit33
+$ ls
+uppershell
+$ ls -la
+total 36
+drwxr-xr-x   2 root     root      4096 Oct 14 09:26 .
+drwxr-xr-x 150 root     root      4096 Oct 14 09:29 ..
+-rw-r--r--   1 root     root       220 Mar 31  2024 .bash_logout
+-rw-r--r--   1 root     root      3851 Oct 14 09:19 .bashrc
+-rw-r--r--   1 root     root       807 Mar 31  2024 .profile
+-rwsr-x---   1 bandit33 bandit32 15140 Oct 14 09:26 uppershell
+$ file uppershell
+uppershell: setuid ELF 32-bit LSB executable, Intel 80386, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux.so.2, BuildID[sha1]=306348187b23d7a25b64c4b18058180fe4cbc81e, for GNU/Linux 3.2.0, not stripped
+$ cat /etc/bandit_pass/bandit33
+tQdtbs5D5i2vJwkO8mEyYEyTL8izoeJ0
+
+Level 33 to 34:
+doesnt exist yet.
