@@ -1,0 +1,207 @@
+Solutions of Bandit 
+By soka
+March 24, 2026
+
+connect using ssh
+
+## level0 -> level1
+a file readme in the directory
+cat readme # Prints the password to level1
+
+## level1 -> level2
+special file name "-"
+cat ./-
+
+## level2 -> level3
+spaces in file name removed using backslash
+cat ./--spaces\ in\ filename
+
+## level3 -> level4
+password in a hidden file
+ls -al # list hidden files
+cat the hidden file
+
+## level4 -> level5
+seeing types of files
+file ./* # check all files in the current directory
+
+## level5 -> level6
+checking size of file
+du -ba  # bytes size value of all files
+
+## level6 -> level7
+find a file somewhere on the filsystem, owned by bandit7
+ls -R -> Recursive search, grep finds bandit7 in the output
+now we got file name but not the path
+finding the absolute path by searching the file name "bandit7.password" using find in root directory
+ls -alR | grep bandit7, find / -name "bandit7.password"
+
+## level7 -> level8
+read the file for the word millionth
+cat data.txt | grep millionth
+
+## level8 -> level9
+read the file, sort the output, keep count of unique adjacent lines
+cat data.txt | sort | uniq -c
+Line with count 1 is password
+
+## level9 -> level10
+read file and search for grep
+strings data.txt | grep =
+
+## level10 -> level11
+data encoded using base64, decode it using base64 command
+base64 -d data.txt
+
+## level11 -> level12
+rot13 encrytion # translate alphabets by 13 letters
+cat data.txt | tr 'A-Za-z' 'N-ZA-Mn-za-m'
+
+## level12 -> level13
+repetitive irritating decompression
+initially a hexdump
+no permission to write in home directory so shifting file to /tmp/badlevel
+mkdir /tmp/badlevel
+cp data.txt /tmp/badlevel/
+cd /tmp/badlevel
+
+cat data.txt # A hex file, use xxd
+xxd -r data.txt > t1
+
+file t1 # check its type -> gives gzip
+gzip -d t1 # doesnt work bcoz gzip needs .gz file to decompress
+mv t1 t1.gz
+gzip -d t1.gz
+ls # Gives a file t1
+
+file t2 # gives bzip2
+bzip2 -d t1 # decompress 
+ls # gives a t1.out file
+
+file t1.out # gzip again
+mv t1.out t1.gz
+gz -d t1.gz
+
+file t1 # tar file
+tar -xf t1
+ls # a data5.bin file
+
+file data5.bin # again tar
+tar -xf data5.bin
+ls # data6.bin
+
+file data6.bin # bzip2
+bzip2 -d data6.bin
+
+file data6.bin.out # tar
+tar -xf data6.bin.out
+;s # data8.bin
+
+file data8.bin # gzip
+mv data8.bin data8.gz
+gzip -d data8.gz
+ls # gives data8
+
+file data8 # ASCII text !!!
+cat data8 # gives password FINALLY !!!
+
+
+
+## level13 -> level14
+a private sshkey to level14, direct connect without password
+copy the key and paste in a file keyl14
+
+ssh -i keyl14 bandit14@bandit.labs.overthewire.org -p 2220
+
+bad permission error -> change perms to perms of the original file
+chmod 600
+now connects using ssh -i key
+
+## level14 -> level15
+submitting current password to a listener port using netcat
+nc localhost 30000
+
+## level15 -> level16
+connect to a ssl/tls encrytion
+openssl s_client -connect localhost:30001
+
+## level16 -> level17
+finding listeners in port range 31000 - 32000
+nmap -p 31000-32000 localhost
+trial and error connect with the given five ports
+got KEYUPDATE output, search google to find that we need -quiet flag to get the actual output
+openssl s_client -connect localhost:31518 # Didnt work
+openssl s_client -connect localhost:31790 # gives ssh privatekey to l17
+
+## level17 -> level18
+old and new password files, check differences
+diff passwords.old passwords.new
+new password is password
+
+## level18 -> level19
+logs out as soon as we connect using ssh
+found it we can run commands directly through specifying in the ssh command hence tried reading and modifying .bashrc
+ssh bandit18@bandit.labs.overthewire.org -p 2220 "cat .bashrc"
+didnt find anything suspicious 
+got a thought that i could also directly read the file
+ssh bandit18@bandit.labs.overthewire.org -p 2220 "cat readme"
+voila ! password found !
+
+## level19 -> level20
+a file with setuid set
+running it tells that it executes commands as bandit20
+hence catting the password
+bandit20-do cat /etc/bandit_pass/bandit20
+
+## level20 -> level21
+to create a listening port for bandit20 to give the password
+need another terminal to do that so use tmux
+nc -l -p 2000 # then enter the current password
+now run the setuid file wiht port number specified in another tmux terminal
+./suconnect 2000
+get password
+
+## level21 -> level22
+see what is executed in the cronjob
+cat /etc/cron.d/cronjob_bandit22
+cat /usr/bin/cronjob_bandit22.sh # this is being executed
+cat /tmp/t7O6lds9S0RqQh9aMcz6ShpAoZKF7fgv # gives password
+
+## level22 -> level23
+cat /etc/cron.d/cronjob_bandit23
+cat /usr/bin/cronjob_bandit23.sh # this is being executed
+it does :~$ echo I am user $myname | md5sum | cut -d ' ' -f 1
+so we do :~$ echo I am user bandit22 | md5sum | cut -d ' ' -f 1 # to get the path and then cat it for password 
+
+PS: while making this approach file, i by mistake ran the cronjob_bandit23.sh file and it gave me the direct path to the file so no decrypting needed
+
+## level23 -> level24
+cat /etc/cron.d/cronjob_bandit24
+cat /usr/bin/cronjob_bandit24.sh # executes and deletes all scripts in /var/spool/$myname/foo
+so i make a shell script to cat the password
+nano tmp /tmp/solve.sh
+'''
+#!/bin/bash
+cat /etc/bandit_pass/bandit24 > /tmp/pass24
+'''
+cp /tmp/solve.sh /var/spool/bandit24/foo/solve.sh
+wait for it to be executed
+cat /tmp/pass24
+
+## level24 -> level25
+need a brute forcing shells scipt to find the 4 digit pin to the password
+nano /tmp/brute.sh
+'''
+#!/bin/bash
+
+for i in {1..9999}; do
+        echo  ""gb8KRRCsshuZXI0tUuR6ypOFjiZbf3G8 $i"" | nc localhost 30002 -q 0 >> /tmp/res
+done
+'''
+cat /tmp/res # gives lots of output
+use grep
+grep "Correct" -C 5 /tmp/res
+
+
+DONE! Les Goooo!
+
