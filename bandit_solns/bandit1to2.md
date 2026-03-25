@@ -1,0 +1,2 @@
+In order to access the files which contain the special symbols we have to use backslash or to provide the whole path as if a file contains a special symbol then in the terminal such symbols are used for various purposes
+Pwd = 263JGJPfgU6LtdEvgfWU1XP5yac29mFx
