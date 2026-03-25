@@ -1,0 +1,96 @@
+Bandit Assignment
+@four (Dhairya)
+
+Level 0)  pass - ZjLjTmM6FvvyRnrb2rfNWOZOTa6ip5If
+	  I checked for what files are present in the present directory, found a README file which had the password.
+	  Code used:
+		ls
+		cat readme
+
+Level 1) pass - 263JGJPfgU6LtdEvgfWU1XP5yac29mFx
+	 I again checked for files that are present in the present working directory. Simple 'cat' command did not work. (I mean "cat - " did not work but "cat /home/bandit1/-" worked well). On searching, I got to know that mentioning the full path enables WSL to take '-' as a file name, but in general case, '-' is not taken as a file name.
+
+Level 2) pass - MNk8KNH3Usiio41PRUEoDFPqfxLPlSmx
+	Again, I checked for the files present and tried to read the file using cat command. The file name was --spaces in this filename--
+        On execution of the command cat '--spaces in this filename--', I was not getting the desired output and system asked me to use help for cat command. I found out that WSL was taking -- as an option which it by default does on inputting something like that. So I used the command cat -- '--spaces in this filename--', which worked perfectly fine since it told WSL to take everything written post it as a filename.
+
+Level 3) pass - 2WmrDFRmJIq3IPxneAaMGhap0pFhF3NJ
+	I checked the present working directory where I found a directory called inhere, I navigated inside using 'cd inhere'. Tried 'ls' but saw nothing. So it meant file could be hidden. Used command 'ls -a' to see all files. Found the hidden file and took out the password from there.
+
+Level 4) pass - 4oQYVPkxZOOEOO5pTW81FB8j8lxXGUQw
+	Checked pwd, went into 'inhere', found 9 files. Checked content in each one of them and only file07 had readable content which would be the password, others had useless noise data.
+
+Level 5) pass - HWasnPhtq9AVKe0dmk45nxy20cvUa6EG
+	Checked pwd, went into inhere and found a total of 19 directories within. According to the challenge, the file size which contains the password is 1033 bytes. So I used du command to list all the files along with the disc space they occupy. To have the space represented in bytes, I used the command "du ./ -ab". Then I found the file with size 1033 bytes which turned out to be present in directory 'maybehere07' and it was file2.
+
+Level 6) pass - morbNTDkSW6jIlUc0ymOdMaLnOlFVAaj
+	Checked with ls -a, but didn't find any useful lead in any of the files. So I used the command find as mentioned on the challenge page. Searched for a 33 byte file, user bandit 7 and group bandit 6 using the command 'find / -user bandit7 -group bandit6 -size 33c'
+This listed a lot of files. Permission to most was denied but found one file which had access. File name was /var/lib/dpkg/info/bandit7.password
+Used the cat command to find the password.
+
+Level 7) pass - dfwvzFQi4mU0wfNbFOe9RoWskMLg7eEc
+	Was clearly mentioned on the challenge page that I have to search for the word 'millionth' and I'll find the password. So I used the command 'cat data.txt | grep millionth'. This gave the password.
+
+Level 8) pass - 4CKMh1JI91bUIZZPXDqGanal4xvAg0JM
+	Again the challenge page clearly mentioned that I have to pick out the expression which occurs uniquely. I used the command mentioned on the challenge page and solved. Command = 'sort data.txt | uniq -u'
+
+Level 9) pass - FGUW5ilLVJrxX9kMYMmlN4MgbpfMiqey
+	The challenge mentioned that the password is stored in data.txt next to '='. But we cannot search in data.txt since it's full of binary values. So we first extract human readable text from bin values and then apply grep.
+Command used - "strings data.txt | grep '='"
+
+Level 10) pass - dtR173fZKb0RRsDFSGsg2RWnpNVj3qRr
+	As mentioned, the data in data.txt is present in base64 encoded form. So I used the command 'base64 --decode data.txt' to decode the written text and found the password.
+
+Level 11) pass - 7x16WNeHIi5YkIhWsfFIqoognUTyj9Q4
+	The challenge mentioned that all letters (lowercase and uppercase) have been rotated by 13 positions. Page also mentioned various useful commands, so I used tr
+Command - 'cat data.txt | tr abcdefghijklmnopqrstuvwxyzABCDEFJKLMNOPQRSTUVWXYZ nopqrstuvwxyzabcdefghijklmNOPQRSTUVWXYZABCDEFJKLM'
+
+Level 12) pass - FO5dwFsc0cbaIiH0h8J2eUks2vdTDwAn
+	This was a long challenge where multiple commands had to be used. Different file types required multiple use of certain commands that decode that particular format of the data. 
+commands used : gzip, bzip2, tar, cat
+
+Level 13) pass - MU4VWeTyJk8ROof1qqmcBPaLh7lDCPvS
+	In this challenge, we had to copy the private key present in the file sshkey.private to a local file and use to access next level (only allowed for user bandit14). Thus, found the password stored in the directory.
+
+Level 14) pass - 8xCjnmgoKbGLhHFAZlGE5Tmu4M2tKJQo
+	Password was to be obtained by submitting the key of current level to a remote server 'localhost 30000'. For this I used the command written on Bandit Challenge Page (nc localhost 30000)
+
+Level 15) pass - kSkvUpMQ7lBYyCM4GBPvCvT1BfWRy0Dx
+
+Level 16) We moved to the next level using the private key. But after going to next level when I checked pass it was EReVavePLFHtFlFsjn3hyzMlvSuSAcRD. 
+The task on the challenge page was to find the correct port among many open ports. I scanned ports in the given range using nmap and identified which ones were using SSL. Then I chose the server with property ssl/unknown. Others were just echoing what I was sending. On sending current password to the active server, it sent back a Private Key. I copy pasted that key into a file in my local system and used it to log into next level. 
+
+Level 17) pass - x2gLTTjFwMOhQ8oWNbMN362QKxfRqGlO 
+
+	I used the ls command to check for which files are present in the pwd. There were 2 files, passwords.new and passwords.old. As mentioned on the challenge page, I read about diff and used it to find the password. 
+Command - diff passwords.new passwords.old 
+
+Level 18) pass - cGWpMaKXVwDUNgPAVJbWYuGHVn9zl3j8
+
+	As mentioned on the challenge page, someone has modified bashrc file to log out a user whenever they login using ssh. So I used SSH to directly execute a command while logging in. I read the readme file during login itself and got the password.
+Command - ssh -p 2220 bandit18@bandit.labs.overthewire.org "cat readme"
+
+Level 19) pass - 0qXahG8ZjOVMN9Ghs7iOWsCfZyXOUbYO
+
+	On checking the pwd, I found a file named bandit20-do which had special permissions. It allowed me to run commands as the next user. I used it to read the password file of bandit20.
+
+
+Level 20) pass - EeoULMCra2q0dSkYj561DX7s1CpBuOBt
+
+	This level involved a program that connects to a port and checks whether the correct password is sent. I first opened a listening port on my system using nc. Then I ran the provided program suconnect and made it connect to that port. When the connection was established, I manually sent the current password through the listening terminal. The program verified it and returned the next password.
+
+Level 21) pass - tRae0UfB9v0UzbCdn9cY0gQnds9GF58Q
+
+	The challenge involved cron jobs. I checked /etc/cron.d/ and found a script being executed periodically. I opened that script and saw it was reading a file and writing output somewhere. I followed that path and found the password stored in a temporary file.
+
+Level 22) pass - 0Zf11ioIjMVN551jX3CmStKLYqjk54Ga
+
+	Again, this level involved a cron job. The script was generating a filename in loop using a hash of the username. I read the script and understood how the filename was being generated. I recreated the same process using echo and md5sum to generate the exact filename. Then I navigated to /tmp and used that filename to locate the file. Reading that file gave me the password.
+
+Level 23) pass - gb8KRRCsshuZXI0tUuR6ypOFjiZbf3G8
+
+	The script was going to the folder /var/spool/bandit24/foo. It was checking all files present in that folder. It was only running those files which were owned by the user bandit23. After running them, it was deleting those files. So I understood that if I place my own script in that folder, and if it is owned by bandit23, then the cron job will execute it automatically. Then I went to /tmp because it is a writable location. I created a new shell script there. In that script, I wrote a simple command to read the password of bandit24 from /etc/bandit_pass/bandit24 and store it in a file inside /tmp. After writing the script, I made it executable using chmod +x. Then I copied that script into the folder /var/spool/bandit24/foo. After that, I waited for some time so that the cron job could run. After one minute, the cron job executed my script. My script created a new file in /tmp which contained the password. Then, I opened that file using cat and got the password for the next level.
+
+Level 24) pass - iCi86ttT4KSNe1armKiwbQNmB3YJP3q4
+
+	The challenge required finding a 4-digit PIN along with the password of previous level. Since the PIN could be any number from 0000 to 9999, I used a brute-force approach as instructed on the challenge page. Wrote a loop that generated all possible PIN combinations and combined each one with the password to test if server accepts it. These combinations were sent to the server using nc command. After a very long listing process, one combination was accepted and the server returned the correct password.
