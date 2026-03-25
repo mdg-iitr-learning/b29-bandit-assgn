@@ -1,0 +1,34 @@
+ZjLjTmM6FvvyRnrb2rfNWOZOTa6ip5If just normal cat readme
+263JGJPfgU6LtdEvgfWU1XP5yac29mFx cat ./-
+MNk8KNH3Usiio41PRUEoDFPqfxLPlSmx cat ./"filename"
+MNk8KNH3Usiio41PRUEoDFPqfxLPlSmx hidden file
+4oQYVPkxZOOEOO5pTW81FB8j8lxXGUQw just cat all files
+HWasnPhtq9AVKe0dmk45nxy20cvUa6EG find ./* -size 1033c
+morbNTDkSW6jIlUc0ymOdMaLnOlFVAaj find / -user bandit7 -group bandit6 -size 33c
+dfwvzFQi4mU0wfNbFOe9RoWskMLg7eEc grep millionth
+4CKMh1JI91bUIZZPXDqGanal4xvAg0JM first sort then uniq -u
+FGUW5ilLVJrxX9kMYMmlN4MgbpfMiqey strings
+dtR173fZKb0RRsDFSGsg2RWnpNVj3qRr base64 -d
+7x16WNeHIi5YkIhWsfFIqoognUTyj9Q4 use this command found on google tr 'A-Za-z' 'N-ZA-Mn-za-m'
+FO5dwFsc0cbaIiH0h8J2eUks2vdTDwAntedly  repeatedly decrypt 
+ssh key copied it to local 
+8xCjnmgoKbGLhHFAZlGE5Tmu4M2tKJQo give prev pass to localhost server thru nc
+kSkvUpMQ7lBYyCM4GBPvCvT1BfWRy0Dx connect to ssl openssl s_client -connect localhost:30001
+ssh key got after nmap scan and connecting through openssl and using -quiet flag
+x2gLTTjFwMOhQ8oWNbMN362QKxfRqGlO diff command
+cGWpMaKXVwDUNgPAVJbWYuGHVn9zl3j8 add command after ssh
+0qXahG8ZjOVMN9Ghs7iOWsCfZyXOUbYO suid bit is set just add cat command after binary 
+EeoULMCra2q0dSkYj561DX7s1CpBuOBt setup nc server and echo pass and setup in background and then run suconnect
+tRae0UfB9v0UzbCdn9cY0gQnds9GF58Q the cron command write in a tmp dir just cat the file
+0Zf11ioIjMVN551jX3CmStKLYqjk54Ga just change myname in this line echo I am user $myname | md5sum | cut -d ' ' -f 1 then cat to that tmp dir
+gb8KRRCsshuZXI0tUuR6ypOFjiZbf3G8 here we wrote a script in tmp dir that copies pass to a file in  tmp dir and we then adjust permissions and then cp that command to dir in which cronjob runs the scripts
+iCi86ttT4KSNe1armKiwbQNmB3YJP3q4 wrote a shell script with for loop echo and added them in a txt file and cat and pipe to nc
+s0773xxkk0MXfdqOfPRVr9L3jJBUOgCZ we see the default shell for bandit26 in etc/passwd file then we see that it opens a txt file with more then i found that there is ssh key in home dir so i ssh through that key then i googled and found that if you make the terminal small enough then we can open it in vim with v key then we change shell with :set shell =/bin/bash and then get shell with :shell
+upsNCc7vzaRDx6oZC6GiR6ERwe1MowGB you can add command afer running the binary so we add cat pass command after it is similar to suid level
+Yz9IpL0sBcCeuG7m9uQFt8ZNpS4HZRcN just clone the repo given with specified port and cat readme 
+4pT1t5DENaYuqnqvadYs1oE4QLCdjmJ7 password was in a prev commit of the readme file  so used git show
+qp30ex3VLz5MDG1n91YowTv4Q8l7CDZL password was in dev branch so we checkout to that branch
+fb5S2xb7bRyFmAvQYQGEqsbhVyJqhnDy password was in a tag secret so we used show secret 
+3O9RfhqyAlVBEZpVb6LYStshZoqoSx5K pushed key.txt but forcefully as it was ignored of we used -f flag
+tQdtbs5D5i2vJwkO8mEyYEyTL8izoeJ0 found this level hard googled and found that uppercase characters are used to refer to var so we type  $0 to get shell because this var is used to define shell then cat password
+
