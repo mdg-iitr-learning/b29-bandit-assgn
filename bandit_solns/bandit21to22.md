@@ -1,0 +1,3 @@
+As mentioned first I opened the directory cd /etc/cron.d/ then i though that cronjob_bandit22 will be of our use then i opened that file in which it was written that it is running a script /usr/bin/cronjob_bandit22.sh then I opened the script using nano then there was written a path of a temporary file then I read the content of that file 
+that was the password itself
+Pwd = tRae0UfB9v0UzbCdn9cY0gQnds9GF58Q

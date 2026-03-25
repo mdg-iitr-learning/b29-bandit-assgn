@@ -1,0 +1,2 @@
+I have first copied the private key from the server of bandit13 then saved into my local machine after exiting from that server then login using that key to bandit14 i also had to change the accessibility of the file using chmod command as for a private key it should not be accessible by others
+Pwd = MU4VWeTyJk8ROof1qqmcBPaLh7lDCPvS
