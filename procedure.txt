@@ -1,0 +1,54 @@
+procedure:-
+
+Bandit 0-1 : using cat i read the readme file and got the password
+
+Bandit 1-2 : used cat ./filename, it specifies "-" as a filename
+
+Bandit 2-3 : by using quotes (" spaces in this filename ") i read the file using cat
+
+Bandit 3-4 : accessed inhere directory using cd inhere/ and saw file using ls -a and read it using cat
+
+Bnadit 4-5 : using find command with type filter and piping it to file to get the file wwith ascii text values and then reading it using cat
+
+Bandit 5-6 : using find command with type, size, ! executable filters to find the file and then reading it using cat
+
+Bandit 6-7 : using find command with user, group, size filters to find the file and then reading it using cat
+
+Bnadit 7-8 :using strings to sort the file and grep to find the word millionth 
+
+Bnadit 8-9 :using sort to sort the data.txt and then using uniq -c 
+
+Bandit 9-10 : using strings to sort data.txt and then using grep to find "="
+
+Bandit 10-11 : decoded data using base64 -d command
+
+Bandit 11-12 : using tr command by piping cat data.txt to tr command 
+
+Bandit 12-13 : made a directory using mktemp -d , copied data.txt in it , decompressed first using xxd -r , then used file to see the type of compressed data , using gzip -d, bzip2 -d, tar xf to decompress file again and again with also settinng the desired extentions( .gz, .bz2, .tar ) using mv till we got decompressed file with ascii text
+
+Bandit 13-14 : used the private sshkey to log in to next level, ( got password by accessing the file in bandit14, which is in accessible in bandit13 )
+
+Bandit 14-15 : submitted the password using nc localhost 30000 command and got the password of next level in return
+
+Bandit 15-16 : submitted the password using ncat --ssl localhost 30001 and got the password of next level in return
+
+Bandit 16-17 : determined which all was open using nmap localhost -p 31000-32000 then tried to send password using ncat --ssl localhost <port> command on all open ports, one accepted and gave private key to next level in return, used this private key to login to next level
+
+Bandit 17-18 : using diff passwords.old passwords.new to see the only line that had been changed to get the password for next level
+
+Bandit 18-19 : using ssh -t while entering the key for a pseudo terminal allocation (since not able to access using this terminal ), getting password for next level by simply reading readme file 
+
+Bandit 19-20 : not able to access file as current user, using the file to run cat command as user bandit20, which has the permissions. command--> ./bandit20-do cat /etc/bandit_pass/bandit20 to get the password to next level
+
+Bandit 20-21 : in this, we first set a listener with a port using nc -/ <port> command, in a terminal, now run suconnect command in another terminal with the port same as listener. now send the current level password, nc listenes it and gives the next level password.  
+
+Bandit 21-22 :in cron.d directory, read cronjob_bandit22 and then the script in it, from there got the file in which it keeps the password and accessed the password by reading it
+
+Bandit 22-23 : in cron,d directory, read cronjob_bandit23 and accessed the file in which the cron was keeping password by getting $mytarget as given in the file
+
+Bandit 23-24 :looked inside cronjob_bandit24 then created a temporary directory and made a file inside it and gave it all the permissions(chmod 777) and wrote a script that can access password from bandit24 and made it executable and then copied it to the spool folder as cronjob was running the script as bandit24 it could perform the job and give us the password
+
+Bandit 24-25 : using a for loop to print combinations from 0000 - 9999 and giving output as <password of 23-24> + <the 4 digit pattern from for loop> using nc localhost 30002, when the combination is correct it gives the password to next level as output 
+
+
+
